@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- 🌟 HERO SECTION -->
+<div class="hero-landing mb-5 rounded-4 shadow-sm position-relative overflow-hidden text-white">
+    <div class="hero-overlay"></div>
+
+    <div class="position-relative z-1 text-center p-5">
+        <h1 class="display-4 fw-bold mb-3">
+            Welcome to <span class="text-warning">RecipeMaster</span>
+        </h1>
+        <p class="fs-5 opacity-75 mb-4">
+            Discover delicious Vegan, Vegetarian, and Appetizer recipes crafted for you.
+        </p>
+        <a href="/login" class="btn btn-warning btn-lg rounded-pill px-4">
+            <i class="fas fa-sign-in-alt me-2"></i> Login to Start
+        </a>
+    </div>
+</div>
+
+<!-- 🍴 FEATURE HIGHLIGHTS -->
+<div class="row text-center mb-5">
+    <div class="col-md-4 mb-3">
+        <div class="feature-card p-4 rounded-4 shadow-sm h-100">
+            <i class="fas fa-leaf feature-icon"></i>
+            <h5 class="fw-bold mt-3">Healthy Choices</h5>
+            <p class="text-muted small">
+                Carefully curated vegan and vegetarian recipes.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="feature-card p-4 rounded-4 shadow-sm h-100">
+            <i class="fas fa-utensils feature-icon"></i>
+            <h5 class="fw-bold mt-3">Easy to Cook</h5>
+            <p class="text-muted small">
+                Simple steps, clear instructions, tasty results.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="feature-card p-4 rounded-4 shadow-sm h-100">
+            <i class="fas fa-heart feature-icon"></i>
+            <h5 class="fw-bold mt-3">Loved by Foodies</h5>
+            <p class="text-muted small">
+                Community favorites and featured recipes.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- 🆕 LATEST RECIPES -->
+<div class="row mb-3">
+    <div class="col-12 text-center">
+        <h3 class="fw-bold">Latest Recipes</h3>
+        <p class="text-muted small">Freshly added dishes you’ll love</p>
+    </div>
+</div>
+
+<div class="row">
+    {% for recipe in recipes %}
+    <div class="col-md-4 mb-4">
+        <div class="card recipe-card h-100 border-0 shadow-sm rounded-4">
+            <div class="card-body text-center p-4">
+                <h5 class="fw-bold">{{ recipe.title }}</h5>
+                <span class="badge bg-warning text-dark rounded-pill px-3">
+                    {{ recipe.category }}
+                </span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- 🎨 STYLES -->
+<style>
+.hero-landing {
+    background: url('{{ url_for("static", filename="uploads/hero_bg.jpg") }}') center/cover no-repeat;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+}
+
+.feature-card {
+    background: #fff;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+.feature-icon {
+    font-size: 36px;
+    color: #ff8a50;
+}
+
+.recipe-card {
+    transition: transform .25s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-6px);
+}
+</style>
+
+{% endblock %}

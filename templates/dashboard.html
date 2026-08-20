@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<div class="row mb-5">
+    <div class="col-12 p-0">
+        <div class="hero-banner" style="background-image: url('/static/uploads/hero_bg.jpg');">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="display-4 fw-bold">Welcome back, {{ session.get('username', 'admin') }}!</h1>
+                <p class="lead fs-4">Explore our collection of mouthwatering recipes and find your next favorite dish.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CATEGORIES SECTION -->
+<!-- 1. I ADDED AN ID HERE SO THE PAGE KNOWS WHERE TO JUMP -->
+<div class="row justify-content-center mb-5" id="categories-section">
+    <div class="col-12 text-center mb-4">
+        <h3 class="fw-bold">Categories</h3>
+    </div>
+    
+    <div class="col-md-12">
+        <div class="d-flex justify-content-center flex-wrap gap-4">
+            
+            <!-- 2. NOTICE THE '#categories-section' AT THE END OF HREF -->
+            <a href="{{ url_for('user_dashboard', category='Vegetarian') }}#categories-section" class="category-btn shadow-sm">
+                <i class="fas fa-leaf cat-icon"></i>
+                <span class="fw-bold small">Vegetarian</span>
+            </a>
+
+            <a href="{{ url_for('user_dashboard', category='Vegan') }}#categories-section" class="category-btn shadow-sm">
+                <i class="fas fa-seedling cat-icon"></i>
+                <span class="fw-bold small">Vegan</span>
+            </a>
+
+            <a href="{{ url_for('user_dashboard', category='Dessert') }}#categories-section" class="category-btn shadow-sm">
+                <i class="fas fa-ice-cream cat-icon"></i>
+                <span class="fw-bold small">Desserts</span>
+            </a>
+
+            <a href="{{ url_for('user_dashboard', category='Main Course') }}#categories-section" class="category-btn shadow-sm">
+                <i class="fas fa-utensils cat-icon"></i>
+                <span class="fw-bold small">Main Course</span>
+            </a>
+
+            <a href="{{ url_for('user_dashboard', category='Appetizer') }}#categories-section" class="category-card category-btn shadow-sm">
+                <i class="fas fa-drumstick-bite cat-icon"></i>
+                <span class="fw-bold small">Appetizers</span>
+            </a>
+
+             <!-- Show All Button -->
+             <a href="{{ url_for('user_dashboard') }}#categories-section" class="category-btn shadow-sm bg-light">
+                <i class="fas fa-redo cat-icon text-secondary"></i>
+                <span class="fw-bold small text-secondary">Show All</span>
+            </a>
+            
+        </div>
+    </div>
+</div>
+
+<!-- FEATURED RECIPES SECTION -->
+<div class="row">
+    <div class="col-12 text-center">
+        <h3 class="featured-title">Featured Recipes</h3>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    {% set has_featured = false %}
+    {% for recipe in recipes %}
+        {% if recipe.featured %}
+            {% set has_featured = true %}
+            <div class="col-md-8 mb-4">
+                <div class="card border-0 shadow-sm rounded-3 overflow-hidden bg-white">
+                    <div class="card-body text-center p-5">
+                        <div class="mb-3">
+                            <img src="{{ recipe.image_url }}" alt="{{ recipe.title }}" 
+                                 class="rounded-3 shadow-sm"
+                                 style="width: 150px; height: 150px; object-fit: cover;"
+                                 onerror="this.onerror=null;this.src='https://via.placeholder.com/150';">
+                        </div>
+                        <h4 class="fw-bold text-dark">{{ recipe.title }}</h4>
+                        <p class="text-muted small">{{ recipe.category }}</p>
+                        <a href="{{ url_for('view_recipe', id=recipe.id) }}" class="recipe-link text-uppercase">View Recipe</a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% endfor %}
+
+    {% if recipes|selectattr("featured")|list|length == 0 %}
+    <div class="col-12 text-center text-muted py-5">
+        <p>No featured recipes selected yet.</p>
+    </div>
+    {% endif %}
+</div>
+
+<!-- PAGE STYLES -->
+<style>
+    .hero-banner {
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        background-color: #5d4037; 
+        background-size: cover;
+        background-position: center;
+    }
+    .hero-overlay {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.4); z-index: 1;
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .category-btn {
+        width: 110px; height: 110px; background-color: #fff;
+        border: 1px solid #dee2e6; border-radius: 8px;
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        text-decoration: none; color: #333;
+        transition: all 0.3s ease;
+    }
+    .category-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        border-color: #ff6b6b;
+    }
+    .cat-icon { font-size: 2rem; margin-bottom: 10px; color: #ff7043; }
+    .featured-title { font-weight: 700; margin-top: 40px; margin-bottom: 30px; }
+    .recipe-link { color: #ff7043; text-decoration: none; font-weight: 600; }
+    .recipe-link:hover { text-decoration: underline; }
+</style>
+{% endblock %}  

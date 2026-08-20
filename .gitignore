@@ -1,0 +1,12 @@
+# Python environment caching files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local environment/database connection variables
+.env
+instance/
+
+# Local IDE configuration folders
+.vscode/

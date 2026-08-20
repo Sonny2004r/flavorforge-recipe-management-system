@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <i class="fas fa-plus-circle me-2"></i>Add New Recipe (File Upload)
+            </div>
+            <div class="card-body">
+                
+                <!-- IMPORTANT: enctype is REQUIRED for file uploads -->
+                <form method="POST" action="{{ url_for('add_recipe') }}" enctype="multipart/form-data">
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Recipe Title</label>
+                        <input type="text" name="title" class="form-control" required>
+                    </div>
+                    
+                    <!-- FILE UPLOAD INPUT -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Recipe Image</label>
+                        <input type="file" name="image" class="form-control" accept="image/*" required>
+                        <small class="text-muted">Upload a JPG or PNG from your device.</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Category</label>
+                        <select name="category" class="form-select">
+                            <option value="Main Course">Main Course</option>
+                            <option value="Appetizer">Appetizer</option>
+                            <option value="Dessert">Dessert</option>
+                            <option value="Vegan">Vegan</option>
+                            <option value="Vegetarian">Vegetarian</option>
+                            <option value="Breakfast">Breakfast</option>
+                        </select>
+                    </div>
+
+                    <!-- PREP & COOK TIME -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Prep Time (mins)</label>
+                            <input type="number" name="prep_time" class="form-control" placeholder="0">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Cook Time (mins)</label>
+                            <input type="number" name="cook_time" class="form-control" placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Description</label>
+                        <textarea name="description" class="form-control" rows="2"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Ingredients</label>
+                        <textarea name="ingredients" class="form-control" rows="5" required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Instructions</label>
+                        <textarea name="instructions" class="form-control" rows="5" required></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">Save Recipe</button>
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

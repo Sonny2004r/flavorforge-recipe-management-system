@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FlavorForge{% endblock %}</title>
+    
+    <!-- 1. BOOTSTRAP 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- 2. GOOGLE FONTS (Poppins for modern look) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- 3. FONT AWESOME (For Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- 4. CUSTOM CSS -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa; /* Light grey background */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- NAVBAR STYLING (Dark Theme like FlavorForge) --- */
+        .navbar {
+            background-color: #212529; /* Dark Black/Grey */
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #fff !important;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link {
+            font-weight: 400;
+            color: rgba(255,255,255,0.8) !important;
+            margin-right: 15px;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #fff !important;
+        }
+
+        /* Search Bar in Navbar */
+        .nav-search-input {
+            border-radius: 4px 0 0 4px;
+            border: none;
+        }
+        .nav-search-btn {
+            background-color: #ff9800; /* Orange accent */
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+        }
+        .nav-search-btn:hover {
+            background-color: #e68900;
+            color: white;
+        }
+
+        /* Main Container */
+        .main-content {
+            flex: 1; /* Pushes footer down */
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+
+        /* --- FOOTER STYLING (Black with Socials) --- */
+        footer {
+            background-color: #212529;
+            color: #adb5bd;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+        footer a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        footer a:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <!-- Brand -->
+            <a class="navbar-brand" href="/">FlavorForge</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                
+                <!-- LINKS (Right aligned) -->
+                <ul class="navbar-nav ms-auto align-items-center">
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('user_dashboard') if session.get('user_id') else '/' }}">Recipes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+
+                    <!-- LOGIC FOR LOGGED IN USERS -->
+                    {% if session.get('user_id') %}
+                        
+                        <!-- Profile/Dashboard Link -->
+                        <li class="nav-item">
+                            {% if session.get('role') == 'admin' %}
+                                <a class="nav-link" href="{{ url_for('admin_dashboard') }}">Profile (Admin)</a>
+                            {% else %}
+                                <a class="nav-link" href="{{ url_for('user_dashboard') }}">Profile</a>
+                            {% endif %}
+                        </li>
+
+                        <!-- Logout Link (Triggers Modal) -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#logoutModal">Logout</a>
+                        </li>
+
+                    {% else %}
+                        <!-- If NOT logged in -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+                        </li>
+                    {% endif %}
+                </ul>
+
+                <!-- SEARCH BAR (Visible in Navbar) -->
+                <form class="d-flex ms-3" action="{{ url_for('user_dashboard') }}" method="GET">
+                    <input class="form-control form-control-sm nav-search-input" type="search" name="q" placeholder="Search recipes..." aria-label="Search" value="{{ request.args.get('q', '') }}">
+                    <button class="btn btn-sm nav-search-btn" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- FLASH MESSAGES -->
+    <div class="container mt-3">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="container main-content">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center">
+        <div class="container">
+            <h5 class="fw-bold text-white mb-2">FlavorForge</h5>
+            
+            <div class="d-flex justify-content-center gap-3 mb-3 small">
+                <a href="#">Privacy Policy</a>
+                <span>|</span>
+                <a href="#">Terms of Service</a>
+                <span>|</span>
+                <a href="#">Contact Us</a>
+            </div>
+
+            <div class="mb-4">
+                <a href="#" class="mx-2"><i class="fab fa-facebook fa-lg text-primary"></i></a>
+                <a href="#" class="mx-2"><i class="fab fa-twitter fa-lg text-info"></i></a>
+                <a href="#" class="mx-2"><i class="fab fa-instagram fa-lg text-danger"></i></a>
+            </div>
+            
+            <small class="text-muted">&copy; 2025 FlavorForge. All rights reserved.</small>
+        </div>
+    </footer>
+
+    <!-- LOGOUT CONFIRMATION MODAL -->
+    <div class="modal fade" id="logoutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-danger text-white border-0">
+                    <h5 class="modal-title"><i class="fas fa-sign-out-alt me-2"></i>Confirm Logout</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <p class="mb-0 fs-5 text-secondary">Are you sure you want to log out?</p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-light border px-4" data-bs-dismiss="modal">Cancel</button>
+                    <a href="{{ url_for('logout') }}" class="btn btn-danger px-4">Yes, Log Out</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOTSTRAP 5 JS BUNDLE -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

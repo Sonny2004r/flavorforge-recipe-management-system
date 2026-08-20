@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-3">
+    
+    <!-- BACK BUTTON -->
+    <div class="mb-4">
+        <a href="javascript:history.back()" class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="fas fa-arrow-left me-2"></i>Back to List
+        </a>
+    </div>
+
+    <div class="row g-5">
+        
+        <!-- LEFT COLUMN: IMAGE (Sticky) -->
+        <div class="col-lg-5">
+            <div style="position: sticky; top: 100px;">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                    <!-- START OF IMAGE SECTION -->
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    
+    {% if recipe.image_url and recipe.image_url.startswith('http') %}
+        <!-- 1. Handle External Links (Placeholders) -->
+        <img src="{{ recipe.image_url }}" 
+             class="img-fluid w-100" 
+             style="height: 500px; object-fit: cover;" 
+             alt="{{ recipe.title }}">
+             
+    {% elif recipe.image_url %}
+        <!-- 2. Handle Uploaded Files -->
+        
+        <!-- STEP A: Clean the path. Replace 'static/' with empty string -->
+        <!-- We also replace backslashes (\) just in case Windows saved them that way -->
+        {% set clean_filename = recipe.image_url.replace('static/', '').replace('static\\', '').replace('\\', '/') %}
+        
+        <!-- STEP B: Generate the correct URL using Flask -->
+        <img src="{{ url_for('static', filename=clean_filename) }}" 
+             class="img-fluid w-100" 
+             style="height: 500px; object-fit: cover;" 
+             alt="{{ recipe.title }}">
+             
+    {% else %}
+        <!-- 3. Fallback if no image exists -->
+        <img src="https://via.placeholder.com/600x400?text=No+Image" 
+             class="img-fluid w-100" 
+             style="height: 500px; object-fit: cover;">
+    {% endif %}
+
+</div>
+<!-- END OF IMAGE SECTION -->
+                </div>
+                
+                <!-- Quick Date Badge below image -->
+                <div class="text-center mt-3 text-muted small">
+                    <i class="far fa-calendar-alt me-1"></i> Posted on {{ recipe.created_at.strftime('%B %d, %Y') }}
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: DETAILS & INSTRUCTIONS -->
+        <div class="col-lg-7">
+            
+            <!-- 1. TITLE & CATEGORY -->
+            <div class="mb-3">
+                <span class="badge bg-success mb-2">{{ recipe.category }}</span>
+                <h1 class="fw-bold text-dark display-6">{{ recipe.title }}</h1>
+            </div>
+
+            <!-- 2. TIMINGS BOX -->
+            <div class="d-flex justify-content-between bg-light rounded-3 p-3 mb-4 border">
+                <div class="text-center px-3 border-end w-100">
+                    <span class="d-block text-muted text-uppercase small fw-bold">Prep</span>
+                    <span class="fw-bold text-dark">{{ recipe.prep_time }} m</span>
+                </div>
+                <div class="text-center px-3 border-end w-100">
+                    <span class="d-block text-muted text-uppercase small fw-bold">Cook</span>
+                    <span class="fw-bold text-dark">{{ recipe.cook_time }} m</span>
+                </div>
+                <div class="text-center px-3 w-100">
+                    <span class="d-block text-muted text-uppercase small fw-bold">Total</span>
+                    <span class="fw-bold text-success">{{ recipe.prep_time + recipe.cook_time }} m</span>
+                </div>
+            </div>
+
+            <!-- 3. DESCRIPTION -->
+            {% if recipe.description %}
+            <div class="mb-4">
+                <p class="lead fst-italic text-secondary" style="font-size: 1.1rem; line-height: 1.6;">
+                    "{{ recipe.description }}"
+                </p>
+            </div>
+            {% endif %}
+
+            <hr class="text-muted opacity-25 my-4">
+
+            <!-- 4. INGREDIENTS -->
+            <div class="mb-5">
+                <h4 class="fw-bold text-dark mb-3">
+                    <i class="fas fa-shopping-basket text-success me-2"></i>Ingredients
+                </h4>
+                <div class="card border-0 bg-light rounded-3">
+                    <div class="card-body">
+                        <ul class="list-unstyled mb-0">
+                            {% for line in recipe.ingredients.splitlines() %}
+                                {% if line.strip() %}
+                                <li class="mb-2 d-flex align-items-start">
+                                    <i class="fas fa-check-circle text-success mt-1 me-3 flex-shrink-0"></i>
+                                    <span>{{ line }}</span>
+                                </li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. INSTRUCTIONS -->
+            <div>
+                <h4 class="fw-bold text-dark mb-3">
+                    <i class="fas fa-list-ul text-primary me-2"></i>Instructions
+                </h4>
+                <div class="vstack gap-3">
+                    {% for step in recipe.instructions.splitlines() %}
+                        {% if step.strip() %}
+                        <div class="d-flex">
+                            <div class="flex-shrink-0 me-3">
+                                <span class="badge bg-primary rounded-circle p-2" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
+                                    {{ loop.index }}
+                                </span>
+                            </div>
+                            <div>
+                                <p class="mb-0 text-dark" style="line-height: 1.6;">{{ step }}</p>
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

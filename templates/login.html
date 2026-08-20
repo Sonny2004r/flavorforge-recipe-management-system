@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-5">
+        
+        <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <!-- Header -->
+            <div class="card-header bg-dark text-white text-center py-4">
+                <h3 class="fw-bold mb-0">Welcome Back!</h3>
+                <p class="text-white-50 small mb-0">Login to manage your recipes</p>
+            </div>
+
+            <!-- Body -->
+            <div class="card-body p-5">
+                <form method="POST">
+                    
+                    <!-- Username -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-secondary">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="fas fa-user text-muted"></i></span>
+                            <input type="text" name="username" class="form-control border-start-0 bg-light" placeholder="Enter your username" required>
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-secondary">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="fas fa-lock text-muted"></i></span>
+                            <input type="password" name="password" class="form-control border-start-0 bg-light" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+
+                    <!-- Login Button -->
+                    <div class="d-grid gap-2 mt-5">
+                        <button type="submit" class="btn btn-warning text-dark fw-bold py-2 rounded-pill shadow-sm" style="background-color: #ff9800; border: none;">
+                            Login
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Footer (Link to Sign Up) -->
+            <div class="card-footer bg-white text-center border-0 pb-4">
+                <p class="small text-muted mb-0">Don't have an account?</p>
+                <a href="{{ url_for('signup') }}" class="text-decoration-none fw-bold" style="color: #ff9800;">
+                    Create one here
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
